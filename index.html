@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Controle documental do Projeto Artemísia e lote de envio ao PRESTCONTAS do Sebrae.">
+  <title>Projeto Artemísia | Prestação de contas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <aside id="sidebar" aria-label="Menu principal"></aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button type="button" class="mobile-menu icon-btn" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"></button>
+      <div class="crumb"><span>Projeto Artemísia</span><span class="slash">/</span><strong id="breadcrumb">Envios por rubrica</strong></div>
+      <div class="internal" id="internal"></div>
+    </header>
+    <main id="main" tabindex="-1"><p role="status">Carregando o controle documental…</p></main>
+  </div>
+  <dialog id="editor" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
