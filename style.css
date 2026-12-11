@@ -265,3 +265,6 @@ legend { padding: 0 5px; font-weight: 650; font-size: .91rem; }
 .internal { gap: 10px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
 .internal .btn { min-height: 34px; padding-block: 5px; }
 .local-flag { color: #7a4b00; background: #fbf1dc; border-radius: 20px; padding: 3px 10px; font-weight: 650; font-size: .84rem; }
+
+.shipment-notes { margin: 0 18px 14px; padding: 12px 14px; border-radius: 10px; background: #eef2f5; }
+.shipment-notes h3 { font-size: .86rem; color: #3d5160; margin-bottom: 6px; }

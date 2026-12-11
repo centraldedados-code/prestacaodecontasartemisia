@@ -105,8 +105,9 @@ function overview() {
   const visible=groups.filter(group=>group.files.length || selectedGuide===group.r.id);
   const outside=groups.filter(group=>!group.files.length && selectedGuide!==group.r.id);
   const groupContent=({r,files})=>{
-    const approved=files.filter(file=>file.ready);
+    const approved=files.filter(file=>file.ready).map((file,index)=>({...file,position:index+1}));
     const held=files.filter(file=>!file.ready);
+    const notes=model.data.documents.filter(doc=>doc.rubric===r.id && /\.txt$/i.test(doc.title) && url(doc.url));
     const counts=[approved.length ? approved.length+' '+(approved.length===1?'pronto':'prontos') : '',held.length ? held.length+' em conferência' : ''].filter(Boolean).join(' · ');
     const scope=r.code==='Demais'?'Demais':r.code;
     return '<details class="shipment-rubric"'+(r.id===selectedGuide?' open':'')+'><summary>'+
@@ -114,6 +115,7 @@ function overview() {
       '<span class="shipment-rubric-count">'+h(counts || 'Sem arquivo no lote')+'</span><span aria-hidden="true" class="shipment-chevron"></span></summary>'+
       (approved.length?'<ol class="shipment-files" aria-label="Arquivos prontos na ordem do lote">'+approved.map(shipmentFile).join('')+'</ol>':'')+
       (held.length?'<div class="shipment-held"><h3>Aguardam conferência</h3><ul class="shipment-files">'+held.map(shipmentFile).join('')+'</ul></div>':'')+
+      (notes.length?'<div class="shipment-notes"><h3>Notas da técnica · consulta, não enviar</h3><ul class="shipment-files">'+notes.map(n=>'<li class="shipment-file"><div class="shipment-file-name"><strong>'+h(n.title)+'</strong><small>Apontamento da técnica</small></div>'+docLink(n.url,'Abrir nota')+'</li>').join('')+'</ul></div>':'')+
       '<div class="shipment-footer">'+nav('Abrir acervo da rubrica','documentos?rubrica='+encodeURIComponent(r.id),'btn plain')+
       nav('O que conferir','manual?rubrica='+encodeURIComponent(r.id),'btn plain')+
       docLink(r.source,'Pasta da Tabata')+'</div></details>';
